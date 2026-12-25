@@ -1,0 +1,74 @@
+/*
+ *  n3ds_kbd.h - On-screen keyboard on the Nintendo 3DS bottom screen.
+ *
+ *  Copyright (C) 2026  The Exult Team
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ */
+
+#ifndef N3DS_KBD_H
+#define N3DS_KBD_H
+
+#ifdef __3DS__
+
+#	include <SDL3/SDL.h>
+
+// Create / destroy the window on the screen the game is not using: the touch
+// keyboard (bottom screen) or a mirror of the game (top screen).
+void n3ds_kbd_create();
+void n3ds_kbd_destroy();
+bool n3ds_kbd_exists();
+
+// Redraw if needed and present; in mirror mode copies the game's latest
+// frame. Call from the main thread after every game present
+// (Image_window::show() does).
+void n3ds_kbd_present();
+
+// Event filter helper: returns true if the event was aimed at the keyboard
+// window and has been consumed (the caller should drop it).
+bool n3ds_kbd_handle_event(SDL_Event* event);
+
+// Exult wants typed text (character name entry): send text-input events for
+// printable keys even though SDL's own text input is not active.
+void n3ds_set_text_wanted(bool on);
+bool n3ds_text_wanted();
+
+// A text box (save name, notes, cheats) is open that reads plain key presses:
+// show the keyboard until it closes.
+void n3ds_set_keys_wanted(bool on);
+
+// Press and let go a point of the panel on the bottom screen.
+void n3ds_panel_press(int x, int y);
+void n3ds_panel_release(int x, int y);
+// Can the pointer leave the game screen and go down to the panel?
+bool n3ds_pointer_goes_below();
+// The stylus on an open window (SDL_EVENT_FINGER_...), and a click on the game
+// that is not on anything in particular (defined in exult.cc).
+void n3ds_stylus(Uint32 type, float x, float y);
+void n3ds_click_game();
+
+// The window that game input should be delivered to (set by Image_window).
+void        n3ds_set_game_window(SDL_Window* w);
+SDL_Window* n3ds_get_game_window();
+
+// Which screen the game is on: false = top (default), true = bottom.
+bool n3ds_game_on_bottom();
+void n3ds_request_screen_swap();
+bool n3ds_take_screen_swap_request();
+
+// Re-create the game window on the screen chosen by n3ds_game_on_bottom()
+// and the keyboard / mirror on the other one (defined in exult.cc).
+void n3ds_apply_screen();
+
+// Show up to four lines of text on the top screen and wait for a button
+// (or a few seconds). Used for fatal start-up messages; needs SDL video.
+void n3ds_message_screen(const char* l1, const char* l2, const char* l3, const char* l4);
+void n3ds_debug_tick();
+// Move the pointer with the circle pad (exult.cc).
+void n3ds_move_pointer();
+
+#endif    // __3DS__
+#endif    // N3DS_KBD_H

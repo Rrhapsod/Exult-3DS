@@ -1,0 +1,78 @@
+/*
+ *  Copyright (C) 2000-2022  The Exult Team
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+ */
+
+#ifndef GUMP_UTILS_H
+#define GUMP_UTILS_H
+
+#include <unistd.h>
+
+#ifdef __GNUC__
+#	pragma GCC diagnostic push
+#	pragma GCC diagnostic ignored "-Wold-style-cast"
+#	pragma GCC diagnostic ignored "-Wzero-as-null-pointer-constant"
+#	if !defined(__llvm__) && !defined(__clang__)
+#		pragma GCC diagnostic ignored "-Wuseless-cast"
+#	endif
+#endif    // __GNUC__
+#include <SDL3/SDL.h>
+#ifdef __GNUC__
+#	pragma GCC diagnostic pop
+#endif    // __GNUC__
+#ifdef __3DS__
+#	include "n3ds_kbd.h"
+#endif
+
+/*
+ *  Delay between animations.
+ */
+
+#define DELAY_TOTAL_MS  10
+#define DELAY_SINGLE_MS 1
+
+inline void Delay() {
+#ifdef __3DS__
+	// Select was pressed: move the game to the other screen before we go on.
+	if (n3ds_take_screen_swap_request()) {
+		n3ds_apply_screen();
+	}
+	n3ds_debug_tick();
+#endif
+#ifdef __3DS__
+	// Count from the last time: a slow frame needs no further wait.
+	static Uint32 last       = 0;
+	const Uint32  now        = SDL_GetTicks();
+	const Uint32  expiration = now - last < DELAY_TOTAL_MS ? last + DELAY_TOTAL_MS : now;
+	last                     = expiration;
+#else
+	const Uint32 expiration = DELAY_TOTAL_MS + SDL_GetTicks();
+#endif
+	for (;;) {
+		SDL_PumpEvents();
+#ifdef __3DS__
+		n3ds_move_pointer();
+#endif
+		if ((SDL_PeepEvents(nullptr, 0, SDL_PEEKEVENT, SDL_EVENT_FIRST, SDL_EVENT_LAST) != 0)
+			|| (static_cast<Sint32>(SDL_GetTicks()) >= static_cast<Sint32>(expiration))) {
+			return;
+		}
+
+		SDL_Delay(DELAY_SINGLE_MS);
+	}
+}
+
+#endif

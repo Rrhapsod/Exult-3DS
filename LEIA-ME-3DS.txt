@@ -1,0 +1,111 @@
+Exult para Nintendo 3DS 1.0
+===========================
+
+Ultima VII: The Black Gate e Ultima VII Part Two: Serpent Isle no 3DS, 3DS XL,
+2DS, New 3DS, New 3DS XL e New 2DS XL. Um só pacote serve para todos. Os
+modelos New usam o processador mais rápido, a memória maior, ZL / ZR e o
+C-stick.
+
+Este port não é oficial e não traz os arquivos dos jogos: é preciso ter a
+própria cópia deles (a GOG vende). Problemas desta versão não devem ser
+enviados à equipe do Exult.
+
+Instalação
+----------
+É preciso um 3DS que rode homebrew (Luma3DS) e o instalador FBI.
+
+  1. Copiar exult.cia para o cartão SD e instalar com o FBI.
+  2. Copiar a pasta STATIC do jogo para o cartão SD:
+
+       /3ds/exult/blackgate/static/     The Black Gate (com ou sem
+                                        Forge of Virtue)
+       /3ds/exult/serpentisle/static/   Serpent Isle (com ou sem
+                                        Silver Seed)
+
+     Basta um dos jogos, e só a pasta STATIC.
+  3. Abrir o Exult e escolher o jogo. SELECT traz essa tela para baixo, para
+     poder tocar nela.
+
+Não é preciso tirar o cartão do console: o homebrew ftpd recebe arquivos pelo
+Wi-Fi.
+
+Sem som nenhum? O homebrew precisa do firmware de som do próprio console, em
+/3ds/dspfirm.cdc. No menu do Luma3DS (L + Baixo + SELECT), escolher
+"Miscellaneous options" e "Dump DSP firmware". Depois, abrir o Exult de novo.
+
+Jogar em português
+------------------
+A tradução é um mod, publicado em
+https://github.com/Rrhapsod/UltimaVII-Portuguese
+
+  1. Instalar a tradução no computador e copiar a pasta "mods" de dentro da
+     pasta do jogo para /3ds/exult/blackgate/ ou /3ds/exult/serpentisle/.
+  2. Na tela de escolha, tocar em "Show mods" sob o nome do jogo e escolher a
+     tradução.
+  3. Para ter também o painel e os menus em português: Start -> Game Display ->
+     Language -> Portuguese.
+
+Outros arquivos no cartão SD
+----------------------------
+  /3ds/exult/exult.cfg             configurações
+  /3ds/exult/exult_log.txt         registros: enviar os dois ao relatar um
+  /3ds/exult/exult_err.txt         problema
+  /3ds/exult/args.txt              opcional; opções de início, por exemplo
+                                   "--bg" para abrir direto o Black Gate
+
+Efeitos sonoros e música gravada (opcional, recomendado)
+--------------------------------------------------------
+As falas e a música sintetizada funcionam sem mais nada, mas os efeitos
+sonoros precisam do pacote de áudio do Exult: exult_audio.zip, em
+https://exult.info. Extrair tudo em /3ds/exult/data/, para ficar assim:
+
+  /3ds/exult/data/sqsfxbg.flx      efeitos do Black Gate
+  /3ds/exult/data/sqsfxsi.flx      efeitos do Serpent Isle
+  /3ds/exult/data/music/*.ogg      música gravada de um Roland MT-32
+
+Os efeitos são encontrados sozinhos. Para a música gravada, abrir Start ->
+Audio Options e ligar "digital music".
+
+Saves
+-----
+Os saves ficam ao lado do jogo (ou dentro do mod) e são iguais aos do
+computador: basta copiar os arquivos .sav para continuar lá.
+
+Salvar: Start -> Save Game. "Quick Save" guarda só o estado atual (é o que
+Journey Onward abre); para um save de verdade, usar uma posição numerada.
+
+Telas
+-----
+  Normal:   o jogo fica na tela de CIMA. Na de BAIXO, um painel com dia, ouro,
+            carga, grupo (tocar no retrato abre o inventário) e atalhos. O
+            painel vira teclado quando há algo para digitar; tocar na faixa de
+            cima abre o teclado a qualquer hora, e BACK fecha. Mochilas,
+            inventários e menus abrem na tela de baixo e aceitam a caneta. Nas
+            conversas, as respostas são botões.
+  Trocada:  SELECT leva o jogo para a tela de baixo, para tocar e arrastar
+            direto nele. SELECT de novo devolve.
+
+Controles
+---------
+  Direcional     andar (sempre correndo, menos em combate ou perto de inimigos)
+  Circle pad     mover o ponteiro do mouse, nas duas telas
+  C-stick        o mesmo (só nos modelos New)
+  L              botão esquerdo: toque = olhar; segurar e mover = pegar/arrastar
+  R              botão direito: toque = um passo até o ponteiro; segurar = andar
+  A              usar, abrir ou falar com o que está sob o ponteiro
+  B              voltar (fecha o que está aberto); senão, liga/desliga o combate
+  X              inventário
+  Y              status
+  ZL / ZR        comer / usar as chaves (só nos modelos New; também no painel)
+  Start          Esc: fecha a janela de cima ou abre o menu do jogo
+  Select         troca as telas
+  Home           sair
+
+Créditos
+--------
+  Exult: Exult Team, https://exult.info
+  SDL 3, libctru, citro2d e citro3d: seus autores.
+
+O Exult é software livre, sob a GNU General Public License, versão 2 ou
+posterior (arquivo COPYING). O código-fonte desta versão acompanha o
+lançamento. Ultima VII é marca da Electronic Arts, que não participa deste port.

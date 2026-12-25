@@ -1,0 +1,37 @@
+diff --git a/src/audio/n3ds/SDL_n3dsaudio.c b/src/audio/n3ds/SDL_n3dsaudio.c
+index ded98ea..a81ef5b 100644
+--- a/src/audio/n3ds/SDL_n3dsaudio.c
++++ b/src/audio/n3ds/SDL_n3dsaudio.c
+@@ -124,6 +124,14 @@ static bool N3DSAUDIO_OpenDevice(SDL_AudioDevice *device)
+ 
+     device->spec.format = test_format;
+ 
++    // The sound chip resamples by itself: do not make the CPU do it.
++    if (device->spec.freq > 22050) {
++        device->spec.freq = 22050;
++        if (!SDL_GetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES)) {
++            device->sample_frames = 512;
++        }
++    }
++
+     // Update the fragment size as size in bytes
+     SDL_UpdatedAudioDeviceFormat(device);
+ 
+diff --git a/src/thread/n3ds/SDL_systhread.c b/src/thread/n3ds/SDL_systhread.c
+index 5c1f0a1..360d338 100644
+--- a/src/thread/n3ds/SDL_systhread.c
++++ b/src/thread/n3ds/SDL_systhread.c
+@@ -52,11 +52,9 @@ bool SDL_SYS_CreateThread(SDL_Thread *thread,
+ 
+     svcGetThreadPriority(&priority, CUR_THREAD_HANDLE);
+ 
+-    // on New 3DS, prefer putting audio thread on system core
++    // prefer putting audio thread on system core
+     if (thread->name && (SDL_strncmp(thread->name, "SDLAudioP", 9) == 0)) {
+-        bool new3ds = false;
+-        APT_CheckNew3DS(&new3ds);
+-        if (new3ds && R_SUCCEEDED(APT_SetAppCpuTimeLimit(30))) {
++        if (R_SUCCEEDED(APT_SetAppCpuTimeLimit(30))) {
+             cpu = 1;
+         }
+     }
