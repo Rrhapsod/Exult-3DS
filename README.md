@@ -6,6 +6,8 @@ Nintendo 3DS family, with one single `.cia`. *([Em português](LEIA-ME-3DS.txt))
 This is an unofficial port of [Exult](https://exult.info), the open source Ultima VII engine.
 It has no game files: you need your own copy of the games.
 
+![The two screens: exploring, inventory, conversation, stats and swapped screens](3ds/screenshots.png)
+
 ## Features
 
 - One package for every model. The New ones use the faster processor, the larger memory,
@@ -27,7 +29,8 @@ It has no game files: you need your own copy of the games.
 2. Copy the `STATIC` folder of your game to the SD card:
    - `/3ds/exult/blackgate/static/`
    - `/3ds/exult/serpentisle/static/`
-3. Open Exult and pick the game.
+3. Open Exult, pick the game with the D-pad and press A. The first time, choose
+   "Start New Game" in the next menu.
 
 The controls, the audio pack, the other files on the SD card and what to do when there is no sound are in
 [README-3DS.txt](README-3DS.txt).

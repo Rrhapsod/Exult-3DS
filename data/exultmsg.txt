@@ -506,7 +506,7 @@
 
 # game.cc
 0x74A: You must start a new game first.
-0x74B: Press ESC to return.
+0x74B: Press A to return.
 
 # gamewin.cc
 # NPC ...

@@ -803,8 +803,12 @@ void Game::journey_failed_text() {
 	//"Press ESC to return."
 	font->center_text(ibuf, centerx, centery + 42, get_text_msg(0x74B - msg_file_start));
 	pal->fade_in(50);
+#ifdef __3DS__
+	n3ds_wait_button();
+#else
 	while (!wait_delay(10))
 		;
+#endif
 	pal->fade_out(50);
 }
 
@@ -873,6 +877,17 @@ void Game::clear_avskin() {
 // wait ms milliseconds, while cycling colours startcol to startcol+ncol-1
 // return 0 if time passed completly, 1 if user pressed any key or mouse button,
 // and 2 if user pressed Return/Enter
+#ifdef __3DS__
+static bool n3ds_one_click = false;    // One click is enough to leave wait_delay().
+
+void n3ds_wait_button() {
+	n3ds_one_click = true;
+	while (!wait_delay(10))
+		;
+	n3ds_one_click = false;
+}
+#endif
+
 int wait_delay(int ms, int startcol, int ncol, int rotspd) {
 	SDL_Event     event;
 	static uint32 last_b3_click = 0;
@@ -932,6 +947,11 @@ int wait_delay(int ms, int startcol, int ncol, int rotspd) {
 			case SDL_EVENT_MOUSE_BUTTON_DOWN:
 				break;
 			case SDL_EVENT_MOUSE_BUTTON_UP: {
+#ifdef __3DS__
+				if (n3ds_one_click) {
+					return 1;
+				}
+#endif
 				if (event.button.button == 3 || event.button.button == 1) {
 					if (ticks1 - last_b3_click < 500) {
 						return 1;

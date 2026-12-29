@@ -192,6 +192,16 @@ public:
 	void set_selection(int sel);
 	void set_selection(int x, int y);
 	void set_cancel(int val);
+
+#ifdef __3DS__
+	// True while a menu is open and one of its items is highlighted.
+	static bool is_item_highlighted() {
+		return open_menu != nullptr && open_menu->selected;
+	}
+
+private:
+	static MenuList* open_menu;    // The one in handle_events(), if any.
+#endif
 };
 
 #endif

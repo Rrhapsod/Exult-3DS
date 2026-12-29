@@ -190,6 +190,9 @@ public:
 
 extern Game*      game;
 extern int        wait_delay(int ms, int startcol = 0, int ncol = 0, int rotspd = 100);
+#ifdef __3DS__
+extern void n3ds_wait_button();    // Until A, B, L, R or Start is pressed, or the screen is touched.
+#endif
 extern Exult_Game exult_menu(Game_window* gwin);
 
 #endif

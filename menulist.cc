@@ -297,7 +297,22 @@ void MenuList::set_cancel(int val) {
 	has_cancel = true;
 }
 
+#ifdef __3DS__
+MenuList* MenuList::open_menu = nullptr;
+#endif
+
 int MenuList::handle_events(Game_window* gwin) {
+#ifdef __3DS__
+	struct Open_menu {
+		explicit Open_menu(MenuList* menu) {
+			open_menu = menu;
+		}
+
+		~Open_menu() {
+			open_menu = nullptr;
+		}
+	} const now_open(this);
+#endif
 	const int count = entries.size();
 	for (int i = 0; i < count; i++) {
 		entries[i]->dirty = true;
@@ -382,6 +397,9 @@ int MenuList::handle_events(Game_window* gwin) {
 					}
 					break;
 				case SDLK_UP:
+#ifdef __3DS__
+				case SDLK_LEFT:
+#endif
 					if (!selected) {
 						// if unselected (by 'MouseOut' event), just re-select
 						set_selection(selection);
@@ -394,6 +412,9 @@ int MenuList::handle_events(Game_window* gwin) {
 					}
 					continue;
 				case SDLK_DOWN:
+#ifdef __3DS__
+				case SDLK_RIGHT:
+#endif
 					if (!selected) {
 						// if unselected (by 'MouseOut' event), just re-select
 						set_selection(selection);

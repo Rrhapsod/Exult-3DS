@@ -274,6 +274,12 @@ std::unique_ptr<MenuList> ExultMenu::create_main_menu(int first) {
 							  || Audio::have_sblaster_sfx(exultgame.get_game_type()) || Audio::have_midi_sfx();
 
 		Shape_frame* sfxicon = exult_flx.get_shape(EXULT_FLX_SFX_ICON_SHP, have_sfx ? 1 : 0);
+#ifdef __3DS__
+		// Without the audio pack the icon has a red X, which looks as if the game was not found.
+		if (!have_sfx) {
+			sfxicon = nullptr;
+		}
+#endif
 		auto*        entry   = new MenuGameEntry(fonton, font, exultgame.get_menu_string().c_str(), sfxicon, menux, ypos);
 		entry->set_id(i);
 		menu->add_entry(entry);
@@ -485,8 +491,12 @@ BaseGameInfo* ExultMenu::run() {
 			font->center_text(gwin->get_win()->get_ib8(), centerx, topy + (line_num * 10), message[line_num]);
 		}
 		gpal->apply();
+#ifdef __3DS__
+		n3ds_wait_button();
+#else
 		while (!wait_delay(200)) {
 		}
+#endif
 #if defined(SDL_PLATFORM_IOS) || defined(ANDROID)
 #	ifdef SDL_PLATFORM_IOS
 		SDL_OpenURL("https://exult.info/docs.html#ios_games");

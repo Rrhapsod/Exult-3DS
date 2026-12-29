@@ -1,5 +1,5 @@
-Exult for Nintendo 3DS 1.0
-==========================
+Exult for Nintendo 3DS 1.0.1
+============================
 
 Play Ultima VII: The Black Gate and Ultima VII Part Two: Serpent Isle on a
 3DS, 3DS XL, 2DS, New 3DS, New 3DS XL or New 2DS XL. One package serves every
@@ -23,8 +23,12 @@ You need a 3DS that runs homebrew (Luma3DS) and the FBI installer.
                                         Silver Seed)
 
      One game is enough. Only the STATIC folder is needed.
-  3. Open Exult and pick the game. SELECT brings that screen down, so that
-     you can touch it.
+  3. Open Exult, pick the game with the D-pad and press A. The first time,
+     choose "Start New Game" in the next menu. SELECT brings these menus
+     down, so that you can touch them.
+
+With the expansions, as sold by GOG, the games are listed as "The Forge of
+Virtue" and "The Silver Seed": they include the main games.
 
 You do not have to take the SD card out: the ftpd homebrew sends files over
 Wi-Fi.
@@ -85,7 +89,7 @@ Screens
             to move the game back up.
 
 Starting a new game: type the name on the touch keyboard (Shift = ^ for
-capitals), then tap ENTER three times (name -> sex -> Journey Onward).
+capitals), then press A (or tap ENTER) three times: name, sex, Journey Onward.
 
 Controls
 --------
@@ -98,7 +102,8 @@ Controls
                  hold = keep walking (farther from you = faster),
                  tap twice = walk to that spot
   A              "do it": use / open / talk to the thing under the pointer,
-                 press a button, pick a conversation answer, cast a spell
+                 press a button, pick a conversation answer, cast a spell;
+                 in the menus, open the highlighted item
   B              back (close what is open); else combat on/off
   X              inventory
   Y              stats

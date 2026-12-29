@@ -3,6 +3,15 @@
 This source is a modified version of Exult 1.13.1git (exult/exult, `8b6ab6b43`, September 15,
 2026), changed to run on the Nintendo 3DS.
 
+## 1.0.1 (December 2026)
+
+- Menus: A opens the highlighted item, and the D-pad works in the four directions. Before, A only
+  worked with the pointer over the item, and the pointer is hidden at the start
+- The red X next to the games is gone. It meant that the audio pack was not installed, but looked
+  as if the game had not been found
+- A also confirms the name and the sex of a new character
+- One press of A or B leaves the "You must start a new game first" and "no games found" screens
+
 ## 1.0 (December 2026)
 
 - Runs on the whole 3DS family, as one `.cia` package

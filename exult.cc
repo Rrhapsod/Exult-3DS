@@ -62,6 +62,7 @@
 #include "ignore_unused_variable_warning.h"
 #include "istring.h"
 #include "items.h"
+#include "menulist.h"
 #include "keyactions.h"
 #include "keys.h"
 #include "mouse.h"
@@ -106,7 +107,6 @@
 #	include "n3ds_gpu.h"
 #	include "n3ds_kbd.h"
 #endif
-static const SDL_MouseID EXSDL_TOUCH_MOUSEID = SDL_TOUCH_MOUSEID;
 static const SDL_TouchID EXSDL_MOUSE_TOUCHID = SDL_MOUSE_TOUCHID;
 #ifdef __GNUC__
 #	pragma GCC diagnostic pop
@@ -324,7 +324,7 @@ int main(int argc, char* argv[]) {
 	// A line at a time: each write to the card takes a while.
 	setvbuf(stdout, nullptr, _IOLBF, 1024);
 	setvbuf(stderr, nullptr, _IOLBF, 1024);
-	std::cout << "Exult 3DS: main() entered" << std::endl;
+	std::cout << "Exult 3DS: port version 1.0.1" << std::endl;
 	std::cout << "Exult 3DS: heap " << (__ctru_heap_size >> 20) << " MB, linear " << (__ctru_linear_heap_size >> 20)
 			  << " MB, stack " << (__stacksize__ >> 20) << " MB" << std::endl;
 	n3ds_fs_report("start");
@@ -1009,7 +1009,10 @@ static SDL_Window* n3ds_game_window() {
 	return w;
 }
 
+static bool n3ds_pointer_used = false;    // Moved after the last use of the D-pad or of a menu.
+
 static void n3ds_push_mouse_motion(Uint64 ts) {
+	n3ds_pointer_used = true;
 	SDL_Window* w = n3ds_game_window();
 	SDL_Event   ev;
 	SDL_zero(ev);
@@ -1251,6 +1254,21 @@ static bool SDLCALL n3ds_gamepad_watch(void* userdata, SDL_Event* event) {
 		n3ds_push_mouse_button(SDL_BUTTON_RIGHT, event->gbutton.down, event->gbutton.timestamp);
 		return true;
 	}
+	if (gb == SDL_GAMEPAD_BUTTON_EAST && event->gbutton.down
+		&& (MenuList::is_item_highlighted() || (n3ds_text_wanted() && !n3ds_hud_playing() && !n3ds_pointer_used))) {
+		// A in a menu = open the highlighted item, wherever the pointer is.
+		// The same for the name and sex of a new game, unless the pointer is being used.
+		n3ds_pointer_used = false;
+		SDL_Event ev;
+		SDL_zero(ev);
+		ev.type          = SDL_EVENT_KEY_DOWN;
+		ev.key.timestamp = event->gbutton.timestamp;
+		ev.key.key       = SDLK_RETURN;
+		ev.key.scancode  = SDL_SCANCODE_RETURN;
+		ev.key.down      = true;
+		SDL_PushEvent(&ev);
+		return true;
+	}
 	if (gb == SDL_GAMEPAD_BUTTON_EAST) {    // A = act on what is under the pointer
 		if (event->gbutton.down) {
 			const Uint64 ts     = event->gbutton.timestamp;
@@ -1269,6 +1287,7 @@ static bool SDLCALL n3ds_gamepad_watch(void* userdata, SDL_Event* event) {
 		return true;
 	}
 	if (const unsigned bit = n3ds_dpad_bit(gb)) {
+		n3ds_pointer_used = false;
 		if (!event->gbutton.down) {
 			n3ds_dpad &= ~bit;
 		} else if (n3ds_dpad_walks()) {
